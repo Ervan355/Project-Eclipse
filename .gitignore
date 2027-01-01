@@ -1,0 +1,42 @@
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# IDE
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svclog
+
+# Unity crash and profiler files
+sysinfo.txt
+MemoryCaptures/
+Recordings/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Builds and archives
+*.apk
+*.aab
+*.ipa
+*.zip
+*.7z
+
+# Keep Unity metadata and package lock files versioned
+!/[Aa]ssets/**/*.meta
+!/Packages/packages-lock.json
