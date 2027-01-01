@@ -53,6 +53,9 @@ namespace ProjectEclipse.Player
         private bool sprintHeld;
         private bool tacticalSprintHeld;
         private bool crouchHeld;
+        private bool keyboardSprintHeld;
+        private bool keyboardTacticalSprintHeld;
+        private bool keyboardCrouchHeld;
         private bool jumpQueued;
         private bool slideQueued;
         private bool diveQueued;
@@ -94,9 +97,9 @@ namespace ProjectEclipse.Player
             if (moveInput.sqrMagnitude < 0.001f)
                 moveInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
 
-            sprintHeld |= Input.GetKey(KeyCode.LeftShift);
-            tacticalSprintHeld |= Input.GetKey(KeyCode.LeftControl);
-            crouchHeld |= Input.GetKey(KeyCode.C);
+            keyboardSprintHeld = Input.GetKey(KeyCode.LeftShift);
+            keyboardTacticalSprintHeld = Input.GetKey(KeyCode.LeftControl);
+            keyboardCrouchHeld = Input.GetKey(KeyCode.C);
             if (Input.GetButtonDown("Jump")) jumpQueued = true;
             if (Input.GetKeyDown(KeyCode.LeftAlt)) slideQueued = true;
             if (Input.GetKeyDown(KeyCode.V)) diveQueued = true;
@@ -159,9 +162,9 @@ namespace ProjectEclipse.Player
             }
             else
             {
-                float targetSpeed = crouchHeld ? crouchSpeed :
-                    tacticalSprintHeld ? tacticalSprintSpeed :
-                    sprintHeld ? sprintSpeed : walkSpeed;
+                float targetSpeed = (crouchHeld || keyboardCrouchHeld) ? crouchSpeed :
+                    (tacticalSprintHeld || keyboardTacticalSprintHeld) ? tacticalSprintSpeed :
+                    (sprintHeld || keyboardSprintHeld) ? sprintSpeed : walkSpeed;
 
                 Vector3 targetVelocity = wishDirection * targetSpeed;
                 float control = controller.isGrounded ? 1f : airControl;
@@ -179,10 +182,6 @@ namespace ProjectEclipse.Player
             Vector3 velocity = planarVelocity + Vector3.up * verticalVelocity;
             controller.Move(velocity * Time.deltaTime);
 
-            moveInput = Vector2.zero;
-            sprintHeld = false;
-            tacticalSprintHeld = false;
-            crouchHeld = false;
         }
 
         private void TryStartSlide()
@@ -236,7 +235,7 @@ namespace ProjectEclipse.Player
         {
             if (playerCamera == null) return;
 
-            float target = sprintHeld || tacticalSprintHeld || isSliding
+            float target = sprintHeld || tacticalSprintHeld || keyboardSprintHeld || keyboardTacticalSprintHeld || isSliding
                 ? sprintFov
                 : normalFov;
 
