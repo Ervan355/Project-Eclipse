@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Player/player_controller.gd" id="1_player"]
 [ext_resource type="Script" path="res://Scripts/Player/player_look.gd" id="2_look"]
+[ext_resource type="Script" path="res://Scripts/UI/mobile_fps_hud.gd" id="3_mobile_hud"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
 radius = 0.38
@@ -46,3 +47,8 @@ shape = SubResource("GroundShape")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("GroundMesh")
+
+[node name="MobileFPSHUD" type="Control" parent="."]
+script = ExtResource("3_mobile_hud")
+player_path = NodePath("../Player")
+look_controller_path = NodePath("../Player/PlayerLook")
