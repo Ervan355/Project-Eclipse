@@ -1,42 +1,26 @@
-# Unity generated folders
-[Ll]ibrary/
-[Tt]emp/
-[Oo]bj/
-[Bb]uild/
-[Bb]uilds/
-[Ll]ogs/
-[Uu]ser[Ss]ettings/
+# Godot generated/cache files
+.godot/
+.import/
+.export/
+export.cfg
+export_presets.cfg
 
-# IDE
-.vs/
-.idea/
+# Build output
+/build/
+/dist/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# IDE and OS
 .vscode/
-*.csproj
-*.sln
-*.suo
-*.user
-*.userprefs
-*.pidb
-*.booproj
-*.svclog
-
-# Unity crash and profiler files
-sysinfo.txt
-MemoryCaptures/
-Recordings/
-
-# OS
+.idea/
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Builds and archives
-*.apk
-*.aab
-*.ipa
-*.zip
-*.7z
-
-# Keep Unity metadata and package lock files versioned
-!/[Aa]ssets/**/*.meta
-!/Packages/packages-lock.json
+# Temporary files
+*.tmp
+*.bak
+*.log
