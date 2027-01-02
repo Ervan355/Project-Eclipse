@@ -1,30 +1,29 @@
 # PROJECT ECLIPSE
 
-A single-player, round-based FPS Zombies game for Android, built with Unity 6 and URP.
-
-## Vision
-Classic round-based Zombies gameplay combined with modern FPS movement, weapon handling, and mobile-first controls. Development is incremental and every system is versioned in this repository.
+A single-player, round-based FPS Zombies game for Android, built with **Godot 4 and GDScript**.
 
 ## Current status
-- Repository foundation: being initialized
-- Current milestone: v0.1 - FPS Movement & Omnimovement
-- Engine target: Unity 6
-- Render pipeline: URP
-- Platform: Android
-- Language: C#
+- Engine migration: Unity 6 to Godot 4
+- Current milestone: Godot foundation and FPS movement prototype
+- Primary target: Android
+- Renderer baseline: Compatibility renderer for broad mobile support
+- Main scene: `Scenes/Boot.tscn`
 
-This repository is not yet a complete Unity project or playable APK. Project settings, package manifest, scenes, prefabs, and production assets will be added in later milestones.
+The repository now contains an initial Godot project scaffold and converted movement prototypes. It has not yet been opened, parsed, or tested in the Godot Editor, and it is not a playable finished game or APK.
+
+## Game vision
+Classic round-based Zombies gameplay combined with modern FPS movement, weapon handling and mobile-first controls. Development is incremental and every system is versioned in this repository.
 
 ## Gameplay pillars
 - Single-player, round-based zombie survival
-- Points, barricades, doors, power switch, Mystery Box, and Wall Buys
-- Perks, armor, Field Upgrades, power-ups, and Wonder Weapons
+- Points, barricades, doors, power switch, Mystery Box and Wall Buys
+- Perks, armor, Field Upgrades, power-ups and Wonder Weapons
 - Three-tier Pack-a-Punch and Ammo Mods
 - Match progression and permanent player/weapon progression
-- Android performance and touch controls
+- Realistic visual direction with Android performance constraints
 
 ## Movement target
-Walk, sprint, tactical sprint, omnidirectional movement, slide, slide cancel, directional dives, crouch, prone, jump, mantling, dynamic FOV, and weapon locomotion feedback. Features will be implemented and validated in stages.
+Walk, sprint, tactical sprint, omnidirectional movement, slide, slide cancel, directional dives, crouch, prone, jump, mantling, dynamic FOV and weapon locomotion feedback. The current GDScript controller is only an early prototype; the complete feature set remains on the roadmap.
 
 ## Map 01: Project Eclipse
 An abandoned military research facility in a remote mountain region:
@@ -39,37 +38,43 @@ An abandoned military research facility in a remote mountain region:
 ## Roadmap
 | Version | Milestone |
 | --- | --- |
-| v0.1 | FPS Movement & Omnimovement |
-| v0.2 | FPS Weapon Handling |
-| v0.3 | Shooting, Recoil, ADS & Reload |
+| v0.1 | Godot foundation, FPS movement and Omnimovement |
+| v0.2 | FPS weapon handling |
+| v0.3 | Shooting, recoil, ADS and reload |
 | v0.4 | Zombie AI |
-| v0.5 | Round System |
-| v0.6 | Points & Economy |
-| v0.7 | Perk System |
-| v0.8 | Mystery Box & Wall Buy |
-| v0.9 | Pack-a-Punch & Ammo Mods |
-| v1.0 | Armor & Field Upgrade |
-| v1.1 | Power-Ups & Voice Announcements |
-| v1.2 | Project Eclipse Map |
-| v1.3 | Permanent Progression |
-| v1.4 | Android Optimization |
+| v0.5 | Round system |
+| v0.6 | Points and economy |
+| v0.7 | Perk system |
+| v0.8 | Mystery Box and Wall Buy |
+| v0.9 | Pack-a-Punch and Ammo Mods |
+| v1.0 | Armor and Field Upgrades |
+| v1.1 | Power-ups and voice announcements |
+| v1.2 | Project Eclipse map |
+| v1.3 | Permanent progression |
+| v1.4 | Android optimization and release pipeline |
 
-## Planned layout
+## Repository layout
 ```
-Assets/ProjectEclipse/Scripts/{Player,Weapons,Zombies,RoundSystem,Perks,PowerUps,FieldUpgrades,Armor,Progression}
-Assets/ProjectEclipse/{Prefabs,Animations,Materials,Audio,Models,UI,Scenes}
+project.godot
+Scenes/
+Scripts/
+  Player/
+  Weapons/
+  Zombies/
+  RoundSystem/
+  Perks/
+  PowerUps/
+  FieldUpgrades/
+  Armor/
+  Progression/
 Docs/
-Packages/
-ProjectSettings/
 ```
 
 ## Development principles
 - Modular, independently testable gameplay systems.
-- Data-driven configuration where practical.
+- Data-driven configuration with Godot Resources where practical.
 - Separate input handling from movement logic.
-- Support mobile touch controls and editor testing.
+- Mobile touch controls as a first-class input method.
 - Avoid unnecessary per-frame allocations and expensive mobile effects.
-- Document setup steps and known limitations.
-
-## Licensing
-Third-party assets and inspirations must be reviewed for licensing before distribution. Project ownership and distribution license are to be decided by the project owner.
+- Test in the Godot Editor and on Android before marking features complete.
+- Use original assets and respect third-party licenses.
