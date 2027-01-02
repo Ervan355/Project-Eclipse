@@ -8,16 +8,13 @@ const JOYSTICK_RADIUS := 82.0
 const BUTTON_SIZE := Vector2(104.0, 72.0)
 
 var _player: EclipsePlayerController
-var _look: EclipsePlayerLook
 var _move_touch := -1
-var _look_touch := -1
 var _joystick_center := Vector2.ZERO
 var _joystick_vector := Vector2.ZERO
 var _buttons: Dictionary = {}
 
 func _ready() -> void:
 	_player = get_node_or_null(player_path) as EclipsePlayerController
-	_look = get_node_or_null(look_controller_path) as EclipsePlayerLook
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	anchors_preset = Control.PRESET_FULL_RECT
 	offset_left = 0.0
@@ -94,8 +91,6 @@ func _input(event: InputEvent) -> void:
 			if touch.position.x < get_viewport_rect().size.x * 0.48 and _move_touch == -1:
 				_move_touch = touch.index
 				_update_joystick(touch.position)
-			elif _look_touch == -1 and not _is_button_point(touch.position):
-				_look_touch = touch.index
 		else:
 			if touch.index == _move_touch:
 				_move_touch = -1
@@ -103,14 +98,10 @@ func _input(event: InputEvent) -> void:
 				if _player:
 					_player.set_mobile_move(Vector2.ZERO)
 				queue_redraw()
-			if touch.index == _look_touch:
-				_look_touch = -1
 	elif event is InputEventScreenDrag:
 		var drag := event as InputEventScreenDrag
 		if drag.index == _move_touch:
 			_update_joystick(drag.position)
-		elif drag.index == _look_touch and _look:
-			_look.add_look_delta(drag.relative)
 
 func _update_joystick(screen_position: Vector2) -> void:
 	_joystick_vector = ((screen_position - _joystick_center) / JOYSTICK_RADIUS).limit_length(1.0)
