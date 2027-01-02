@@ -2,7 +2,7 @@
 
 | Version | Scope | Exit criteria |
 | --- | --- | --- |
-| v0.1 | FPS movement and Omnimovement foundation | Controller, camera look bridge, mobile input relay, documented setup |
+| v0.1 | Godot foundation and FPS movement | Project imports, boot scene runs, player/camera/mobile input foundation |
 | v0.2 | FPS weapon handling | Weapon view model hooks, sway, bob, switching |
 | v0.3 | Shooting, recoil, ADS, reload | Complete test weapon loop |
 | v0.4 | Zombie AI | Navigation, target selection, attack, damage, death |
@@ -21,5 +21,5 @@
 - Keep each milestone focused.
 - Add or update setup documentation with each system.
 - Prefer small commits with descriptive messages.
-- Test in Unity before calling a feature complete.
+- Test in Godot before calling a feature complete.
 - Keep prototypes clearly labeled until validated in a playable scene.
