@@ -41,7 +41,8 @@ var _standing_height := 1.8
 
 func _ready() -> void:
 	_standing_height = (collision_shape.shape as CapsuleShape3D).height
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if not OS.has_feature("mobile"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta: float) -> void:
 	_update_action_timers(delta)
