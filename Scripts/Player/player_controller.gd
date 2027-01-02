@@ -71,7 +71,10 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, target_velocity.x, acceleration * control * delta)
 		velocity.z = move_toward(velocity.z, target_velocity.z, acceleration * control * delta)
 
-	if not is_on_floor():
+	if is_diving:
+		# A ground dive is horizontal only. Never allow an upward velocity.
+		velocity.y = -0.5 if is_on_floor() else minf(velocity.y - gravity * delta, 0.0)
+	elif not is_on_floor():
 		velocity.y -= gravity * delta
 	elif velocity.y < 0.0:
 		velocity.y = -0.5
@@ -116,9 +119,12 @@ func _begin_low_profile_move(sliding: bool) -> void:
 		velocity.z = _action_direction.z * slide_speed
 	else:
 		dive_timer = dive_duration
+		velocity.y = -0.5
 		velocity.x = _action_direction.x * dive_speed
 		velocity.z = _action_direction.z * dive_speed
-	_set_capsule_height(_standing_height * (0.55 if sliding else 0.45))
+	# Keep the full capsule during a dive to avoid mobile physics instability.
+	if sliding:
+		_set_capsule_height(_standing_height * 0.55)
 
 func _end_low_profile_move() -> void:
 	is_sliding = false
